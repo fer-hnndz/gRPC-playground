@@ -1,10 +1,13 @@
 from flask import Blueprint, request, abort, jsonify
 import os
 from api.models.user import User
+from api.models.session import Session
 from helpers import hash_password, verify_password
 from api.extensions import db
 from sqlalchemy import select
-import json
+from helpers import create_session_token
+from datetime import datetime, timedelta
+import datetime as dtm
 
 auth_bp = Blueprint("auth", __name__)
 
@@ -22,7 +25,9 @@ def login():
     if len(password) != 64:
         return abort(400, description="Password must be a SHA-256 hash.")
 
-    user = User.query.filter_by(username=username).first()
+    user = db.session.execute(
+        select(User).where(User.username == username)
+    ).scalar_one_or_none()
 
     if not user:
         return abort(401, description="Invalid username or password.")
@@ -30,7 +35,30 @@ def login():
     if not verify_password({"key": user.password_hash, "salt": user.salt}, password):
         return abort(401, description="Invalid username or password.")
 
-    return jsonify(user.to_dict()), 200
+    session = user.session if user.session else None
+
+    if not session:
+        dt = datetime.now(dtm.timezone.utc)
+        token = create_session_token()
+        session = Session(
+            user_id=user.id,
+            token=token,
+            created_at=dt,
+            expires_at=dt + timedelta(days=1),
+        )
+        db.session.add(session)
+        db.session.commit()
+
+    return (
+        jsonify(
+            {
+                "user": user.to_dict(),
+                "token": session.token,
+                "expires_at": session.expires_at,
+            }
+        ),
+        200,
+    )
 
 
 @auth_bp.route("/register", methods=["POST"])

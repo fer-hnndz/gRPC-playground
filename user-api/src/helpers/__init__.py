@@ -34,3 +34,7 @@ def verify_password(stored: _PasswordHash, provided_password: str) -> bool:
     ).hex()
 
     return new_key == stored_key
+
+
+def create_session_token() -> str:
+    return os.urandom(24).hex()

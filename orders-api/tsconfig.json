@@ -1,0 +1,22 @@
+{
+    "compilerOptions": {
+        "target": "es2023",
+        "moduleResolution": "nodenext",
+        "module": "nodenext",
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "allowUnreachableCode": false,
+        "allowUnusedLabels": false,
+        "alwaysStrict": true,
+        "noImplicitAny": true,
+        "noImplicitThis": true,
+        "noImplicitReturns": true,
+        "noUncheckedIndexedAccess": true,
+        "baseUrl": ".",
+        "paths": {
+            "@/*":  ["src/*"]
+        }
+    },
+    "include": ["src/**/*.ts", "test/**/*.ts"],
+    
+}

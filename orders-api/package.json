@@ -1,0 +1,24 @@
+{
+  "name": "grpc-playground",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "fer-hnndz <jfernandohernandez28@gmail.com>",
+  "license": "MIT",
+  "scripts": {
+    "dev": "nodemon --exec ts-node -r tsconfig-paths/register src/index.ts"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.8",
+    "nodemon": "^3.1.11",
+    "swagger-jsdoc": "^6.2.8",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@scalar/express-api-reference": "^0.8.32",
+    "@types/swagger-jsdoc": "^6.0.4",
+    "express": "^5.2.1"
+  }
+}

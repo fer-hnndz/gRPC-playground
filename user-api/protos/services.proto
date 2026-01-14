@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package user;
+
+// -----------------------------
+// User Authentication Service
+// -----------------------------
+service UserService {
+  /// Logs in a user using username and SHA256-hashed password.
+  /// Returns a token with expiration.
+  rpc Login(LoginRequest) returns (UserWithToken);
+
+  /// Registers a new user using username and SHA256-hashed password.
+  /// Returns the created user.
+  rpc Register(RegisterRequest) returns (User);
+}
+
+// -----------------------------
+// Requests
+// -----------------------------
+
+/// Request message for logging in a user.
+message LoginRequest {
+  /// User's username.
+  string username = 1;
+
+  /// SHA256-hashed password.
+  string password_sha256 = 2;
+}
+
+/// Request message for registering a new user.
+message RegisterRequest {
+  /// User's desired username.
+  string username = 1;
+
+  /// SHA256-hashed password.
+  string password_sha256 = 2;
+}
+
+// -----------------------------
+// Responses / Domain Models
+// -----------------------------
+
+/// Represents a user in the system.
+message User {
+  /// Internal ID assigned by the database.
+  int32 id = 1;
+
+  /// Username chosen by the user.
+  string username = 2;
+}
+
+/// Represents a logged-in user with an authentication token.
+message UserWithToken {
+  /// Internal user ID.
+  int32 id = 1;
+
+  /// Username of the user.
+  string username = 2;
+
+  /// JWT token for authentication.
+  string token = 3;
+
+  /// Expiration date/time of the token (ISO8601 string).
+  string expires_at = 4;
+}

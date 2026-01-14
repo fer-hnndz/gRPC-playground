@@ -1,6 +1,6 @@
-from typing import TypedDict
 import hashlib
 import os
+from typing import TypedDict
 
 
 class SortingFormat(TypedDict):
@@ -25,15 +25,17 @@ def hash_password(password: str) -> _PasswordHash:
     return {"salt": salt.hex(), "key": key.hex()}
 
 
-def verify_password(stored: _PasswordHash, provided_password: str) -> bool:
-    salt = bytes.fromhex(stored["salt"])
-    stored_key = stored["key"]
-
+def verify_password(key: str, salt: str, provided_password: str) -> bool:
     new_key = hashlib.scrypt(
-        provided_password.encode(), salt=salt, n=2**14, r=8, p=1, dklen=32
+        provided_password.encode(),
+        salt=bytes.fromhex(salt),
+        n=2**14,
+        r=8,
+        p=1,
+        dklen=32,
     ).hex()
 
-    return new_key == stored_key
+    return new_key == key
 
 
 def create_session_token() -> str:

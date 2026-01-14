@@ -8,6 +8,7 @@
     "dev": "nodemon --exec ts-node -r tsconfig-paths/register src/index.ts"
   },
   "devDependencies": {
+    "@grpc/proto-loader": "^0.8.0",
     "@types/express": "^5.0.6",
     "@types/node": "^25.0.8",
     "nodemon": "^3.1.11",
@@ -17,6 +18,7 @@
     "typescript": "^5.9.3"
   },
   "dependencies": {
+    "@grpc/grpc-js": "^1.14.3",
     "@scalar/express-api-reference": "^0.8.32",
     "@types/swagger-jsdoc": "^6.0.4",
     "express": "^5.2.1"

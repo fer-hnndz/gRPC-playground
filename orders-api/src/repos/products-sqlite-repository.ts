@@ -2,10 +2,9 @@ import { and, count, eq, gte, like, lte, sql } from "drizzle-orm";
 
 import db from "@/db/index";
 import { productsTable } from "@/db/schema";
+import { ProductBody, ProductInsert } from "@/db/types";
 import ProductsRepository, {
-    ProductBody,
-    ProductFilters,
-    ProductInsert
+    ProductFilters
 } from "@/repos/interfaces/products-repository-interface";
 
 export default class ProductsSQLiteRepository extends ProductsRepository {

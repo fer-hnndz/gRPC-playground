@@ -1,4 +1,5 @@
 import { productsTable } from "@/db/schema";
+import { ProductBody, ProductInsert } from "@/db/types";
 
 export type ProductFilters = {
     minPrice?: number;
@@ -6,9 +7,6 @@ export type ProductFilters = {
     inStock?: boolean;
     name?: string;
 };
-
-export type ProductBody = typeof productsTable.$inferSelect;
-export type ProductInsert = typeof productsTable.$inferInsert;
 
 export default abstract class ProductsRepository {
     /**

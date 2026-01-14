@@ -31,3 +31,18 @@ export const paymentsTable = sqliteTable("payments", {
     payment_method: text().notNull(),
     status: text().notNull()
 });
+
+export const shipmentsTable = sqliteTable("shipments", {
+    id: int().primaryKey({ autoIncrement: true }).notNull(),
+    order_id: int().notNull(),
+    address: text().notNull(),
+    shipped_at: text(),
+    status: text().notNull()
+});
+
+export const cartItemsTable = sqliteTable("cart_items", {
+    id: int().primaryKey({ autoIncrement: true }).notNull(),
+    user_id: int().notNull(),
+    product_id: int().notNull(),
+    quantity: int().notNull()
+});

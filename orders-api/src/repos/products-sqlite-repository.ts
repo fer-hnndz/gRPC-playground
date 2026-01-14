@@ -3,11 +3,11 @@ import { and, count, eq, gte, like, lte, sql } from "drizzle-orm";
 import db from "@/db/index";
 import { productsTable } from "@/db/schema";
 import { ProductBody, ProductInsert } from "@/db/types";
-import ProductsRepository, {
+import AbstractProductsRepository, {
     ProductFilters
-} from "@/repos/interfaces/products-repository-interface";
+} from "@/repos/abstract/products-repository";
 
-export default class ProductsSQLiteRepository extends ProductsRepository {
+export default class ProductsSQLiteRepository extends AbstractProductsRepository {
     static db: typeof db;
     static instance: ProductsSQLiteRepository;
 

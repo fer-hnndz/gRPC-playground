@@ -8,7 +8,7 @@ export type ProductFilters = {
     name?: string;
 };
 
-export default abstract class ProductsRepository {
+export default abstract class AbstractProductsRepository {
     /**
      * Returns all products in a paged format.
      * @param pageSize The number of products to return. Defaults to 20.

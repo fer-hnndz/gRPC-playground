@@ -1,18 +1,19 @@
-import express from "express";
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
+import express from "express";
 import path from "node:path";
+
 import { UserServiceClient } from "@/protos/user/UserService";
 
 const authRouter = express.Router();
 const protoPath = path.resolve(__dirname, "../protos/services.proto");
 
 const packageDef = protoLoader.loadSync(protoPath, {
-  keepCase: true,
-  longs: String,
-  enums: String,
-  defaults: true,
-  oneofs: true,
+    keepCase: true,
+    longs: String,
+    enums: String,
+    defaults: true,
+    oneofs: true
 });
 const grpcObj = grpc.loadPackageDefinition(packageDef) as unknown as any;
 
@@ -20,8 +21,8 @@ const userPackage = grpcObj.user as any;
 const UserService = userPackage.UserService;
 
 export const userClient: UserServiceClient = new UserService(
-  "localhost:50051",
-  grpc.credentials.createInsecure()
+    "localhost:50051",
+    grpc.credentials.createInsecure()
 );
 
 /**
@@ -62,19 +63,19 @@ export const userClient: UserServiceClient = new UserService(
  *
  */
 authRouter.post("/login", (req, res) => {
-  userClient.Login(
-    {
-      username: req.body.username,
-      password_sha256: req.body.password,
-    },
-    (err, response) => {
-      if (err) {
-        console.error("Error during Login gRPC call:", err);
-        return res.status(401).json({ error: "Unauthorized" });
-      }
-      return res.status(200).json(response);
-    }
-  );
+    userClient.Login(
+        {
+            username: req.body.username,
+            password_sha256: req.body.password
+        },
+        (err, response) => {
+            if (err) {
+                console.error("Error during Login gRPC call:", err);
+                return res.status(401).json({ error: "Unauthorized" });
+            }
+            return res.status(200).json(response);
+        }
+    );
 });
 
 /**
@@ -110,23 +111,23 @@ authRouter.post("/login", (req, res) => {
  */
 
 authRouter.post("/register", (req, res) => {
-  userClient.Register(
-    {
-      username: req.body.username,
-      password_sha256: req.body.password,
-    },
-    (err, response) => {
-      if (err) {
-        console.error("Error during Register gRPC call:", err);
-        return res.status(400).json({ error: "Bad request" });
-      }
-      return res.status(201).json(response);
-    }
-  );
+    userClient.Register(
+        {
+            username: req.body.username,
+            password_sha256: req.body.password
+        },
+        (err, response) => {
+            if (err) {
+                console.error("Error during Register gRPC call:", err);
+                return res.status(400).json({ error: "Bad request" });
+            }
+            return res.status(201).json(response);
+        }
+    );
 });
 
 authRouter.post("/logout", (req, res) => {
-  throw Error("Not implemented. Should use grpc client to auth service");
+    throw Error("Not implemented. Should use grpc client to auth service");
 });
 
 export default authRouter;

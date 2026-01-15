@@ -26,7 +26,7 @@ export default abstract class AbstractProductsRepository {
      * Returns the total count of products.
      * @returns A promise that resolves to the total number of products.
      */
-    abstract getTotalProductsCount(): Promise<number>;
+    abstract getTotalProductsCount(filters?: ProductFilters): Promise<number>;
 
     /**
      * Returns a product by its ID.

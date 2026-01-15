@@ -34,8 +34,8 @@ export default class ProductsService {
      * Returns the total count of products.
      * @returns A promise that resolves to the total number of products.
      */
-    async getTotalProductsCount(): Promise<number> {
-        return await this.repository.getTotalProductsCount();
+    async getTotalProductsCount(filters?: ProductFilters): Promise<number> {
+        return await this.repository.getTotalProductsCount(filters);
     }
 
     /**

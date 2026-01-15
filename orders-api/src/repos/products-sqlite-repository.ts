@@ -59,9 +59,21 @@ export default class ProductsSQLiteRepository extends AbstractProductsRepository
         else return await query;
     }
 
-    override async getTotalProductsCount(): Promise<number> {
-        return (await db.select({ count: count() }).from(productsTable))[0]
-            .count;
+    override async getTotalProductsCount(
+        filters?: ProductFilters
+    ): Promise<number> {
+        const conditions = this.buildFiltersSQL(filters || {});
+
+        if (conditions.length > 0) {
+            return (
+                await db
+                    .select({ count: count() })
+                    .from(productsTable)
+                    .where(and(...conditions))
+            )[0].count;
+        } else
+            return (await db.select({ count: count() }).from(productsTable))[0]
+                .count;
     }
 
     override async getProductById(

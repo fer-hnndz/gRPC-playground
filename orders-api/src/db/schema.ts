@@ -1,4 +1,4 @@
-import { float } from "drizzle-orm/mysql-core";
+import { relations } from "drizzle-orm";
 import { int, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const productsTable = sqliteTable("products", {
@@ -46,3 +46,40 @@ export const cartItemsTable = sqliteTable("cart_items", {
     product_id: int().notNull(),
     quantity: int().notNull()
 });
+
+export const orderRelations = relations(ordersTable, ({ many, one }) => ({
+    items: many(orderItemsTable),
+    payment: one(paymentsTable, {
+        fields: [ordersTable.id],
+        references: [paymentsTable.order_id]
+    }),
+    shipment: one(shipmentsTable, {
+        fields: [ordersTable.id],
+        references: [shipmentsTable.order_id]
+    })
+}));
+
+export const orderItemRelations = relations(orderItemsTable, ({ one }) => ({
+    order: one(ordersTable, {
+        fields: [orderItemsTable.order_id],
+        references: [ordersTable.id]
+    }),
+    product: one(productsTable, {
+        fields: [orderItemsTable.product_id],
+        references: [productsTable.id]
+    })
+}));
+
+export const paymentRelations = relations(paymentsTable, ({ one }) => ({
+    order: one(ordersTable, {
+        fields: [paymentsTable.order_id],
+        references: [ordersTable.id]
+    })
+}));
+
+export const shipmentRelations = relations(shipmentsTable, ({ one }) => ({
+    order: one(ordersTable, {
+        fields: [shipmentsTable.order_id],
+        references: [ordersTable.id]
+    })
+}));

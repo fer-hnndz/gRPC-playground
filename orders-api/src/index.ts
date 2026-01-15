@@ -3,6 +3,12 @@ import type { NextFunction, Request, Response } from "express";
 import swaggerJsdoc from "swagger-jsdoc";
 
 import authRouter from "@/routers/auth-router";
+import cartItemsRouter from "@/routers/cartItems-router";
+import orderItemsRouter from "@/routers/orderItems-router";
+import ordersRouter from "@/routers/orders-router";
+import paymentsRouter from "@/routers/payments-router";
+import productsRouter from "@/routers/products-router";
+import shipmentsRouter from "@/routers/shipments-router";
 
 import { apiReference } from "@scalar/express-api-reference";
 
@@ -29,6 +35,12 @@ app.use(
 );
 app.use(express.json());
 app.use(authRouter);
+app.use("/products", productsRouter);
+app.use("/orders", ordersRouter);
+app.use("/order-items", orderItemsRouter);
+app.use("/payments", paymentsRouter);
+app.use("/shipments", shipmentsRouter);
+app.use("/cart-items", cartItemsRouter);
 
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
     const isProd = process.env.NODE_ENV === "production";

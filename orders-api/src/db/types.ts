@@ -25,6 +25,3 @@ export type ShipmentInsert = typeof shipmentsTable.$inferInsert;
 
 export type CartItemBody = typeof cartItemsTable.$inferSelect;
 export type CartItemInsert = typeof cartItemsTable.$inferInsert;
-
-export type UserCartBody = typeof userCartsTable.$inferSelect;
-export type UserCartInsert = typeof userCartsTable.$inferInsert;

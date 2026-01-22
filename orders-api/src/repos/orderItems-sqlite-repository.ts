@@ -5,7 +5,7 @@ import { orderItemsTable } from "@/db/schema";
 import { OrderItemBody, OrderItemInsert } from "@/db/types";
 import AbstractOrderItemsRepository, {
     OrderItemFilters
-} from "@/repos/abstract/order-items-repository";
+} from "@/repos/abstract/orderItems-repository";
 
 export default class OrderItemsSQLiteRepository extends AbstractOrderItemsRepository {
     static db: typeof db;

@@ -1,5 +1,6 @@
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
+import path from "node:path";
 import swaggerJsdoc from "swagger-jsdoc";
 
 import authRouter from "@/routers/auth-router";
@@ -12,27 +13,17 @@ import shipmentsRouter from "@/routers/shipments-router";
 
 import { apiReference } from "@scalar/express-api-reference";
 
-const options = {
-    definition: {
-        openapi: "3.0.0",
-        info: {
-            title: "Orders API (gRPC Playground)",
-            version: "1.0.0"
-        }
-    },
-    apis: ["./src/routers/*.ts"]
-};
-
-const openApiSpec = swaggerJsdoc(options);
+import openapi from "../openapi.json";
 
 const app = express();
 
 app.use(
     "/scalar",
     apiReference({
-        content: openApiSpec
+        url: "/openapi.json"
     })
 );
+
 app.use(express.json());
 app.use(authRouter);
 app.use("/products", productsRouter);
@@ -50,6 +41,10 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
     res.status(500).json({
         message: isProd ? "Internal server error" : err.message
     });
+});
+
+app.get("/openapi.json", (req: Request, res: Response) => {
+    return res.status(200).send(openapi);
 });
 
 app.listen(3000, () => {
